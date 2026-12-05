@@ -38,4 +38,4 @@ spec:
     redis:
       enabled: false
       external:
-        host: "redis://audiomuse-ai-valkey:6379/0"
+        url: "redis://audiomuse-ai-valkey:6379/0"
