@@ -3,5 +3,4 @@ kind: Kustomization
 resources:
   # - ./app/helmrelease.yaml
   - ./valkey/helmrelease.yaml
-
-# Add additional manifests under ./app and include them above as needed.
+  - ./app/secrets.yaml
