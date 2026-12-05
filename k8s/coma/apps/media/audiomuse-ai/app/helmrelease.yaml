@@ -24,7 +24,14 @@ spec:
       version: 1.1.6
   interval: 1m0s
   values:
+    timezone: "Australia/adelaide"
     postgres:
-      enabled: true
+      enabled: false
       external:
-        host: "main-postgres-v"
+        host: "main-postgres-v2-rw.databases.svc.cluster.local"
+        port: 5432
+      existingSecret: audiomuse-ai-postgres-auth
+      existingSecretKeys:
+        username: USERNAME
+        password: PASSWORD
+        database: DATABASE
