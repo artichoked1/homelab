@@ -35,3 +35,7 @@ spec:
         username: USERNAME
         password: PASSWORD
         database: DATABASE
+    redis:
+      enabled: false
+      external:
+        host: "redis://audiomuse-ai-valkey:6379/0"
