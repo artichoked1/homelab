@@ -1,0 +1,30 @@
+apiVersion: source.toolkit.fluxcd.io/v1beta2
+kind: HelmRepository
+metadata:
+  name: audiomuse-ai
+  namespace: media
+spec:
+  interval: 24h
+  url: "https://NeptuneHub.github.io/AudioMuse-AI-helm"
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}
+  namespace: media
+spec:
+  chart:
+    spec:
+      chart: audiomuse-ai
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        name: audiomuse-ai
+        namespace: media
+      version: 1.1.6
+  interval: 1m0s
+  values:
+    postgres:
+      enabled: true
+      external:
+        host: "main-postgres-v"

@@ -1,0 +1,87 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: ${APP}-valkey
+spec:
+  interval: 24h
+  url: https://valkey.io/valkey-helm/
+
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}-valkey
+spec:
+  interval: 1h
+  releaseName: ${APP}-valkey
+  timeout: 5m
+  chart:
+    spec:
+      chart: valkey
+      version: "1.0.0"
+      sourceRef:
+        kind: HelmRepository
+        name: ${APP}-valkey
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  driftDetection:
+    mode: enabled
+  values:
+    fullnameOverride: ${APP}-valkey
+    replica:
+      enabled: false
+    service:
+      type: ClusterIP
+      port: 6379
+    auth:
+      enabled: false
+      # usersExistingSecret: ${APP}-valkey-secret
+      # aclUsers:
+      #   default:
+      #     permissions: "~* &* +@all"
+      #     passwordKey: password
+
+    persistence:
+      enabled: false
+
+    extraConfig: |
+      maxmemory 128mb
+      maxmemory-policy noeviction
+      appendonly no
+      save ""
+
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+
+    startupProbe:
+      enabled: true
+      failureThreshold: 30
+
+    livenessProbe:
+      enabled: true
+
+    readinessProbe:
+      enabled: true
+
+    serviceAccount:
+      automount: false
+
+    deploymentStrategy: Recreate
+
+    networkPolicy:
+      enabled: true
+      allowExternal: false
+      allowExternalEgress: false
+
+    metrics:
+      enabled: false
