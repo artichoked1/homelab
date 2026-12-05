@@ -4,3 +4,4 @@ resources:
   - ./app/helmrelease.yaml
   - ./valkey/helmrelease.yaml
   - ./app/secrets.yaml
+  - ./app/httproute.yaml
