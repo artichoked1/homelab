@@ -32,9 +32,9 @@ spec:
         port: 5432
       existingSecret: audiomuse-ai-postgres-auth
       existingSecretKeys:
-        username: USERNAME
+        user: USERNAME
         password: PASSWORD
-        database: DATABASE
+        db: DATABASE
     redis:
       enabled: false
       external:
