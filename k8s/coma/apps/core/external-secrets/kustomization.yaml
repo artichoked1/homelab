@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./app/helmrelease.yaml
-  - ./providers/vault/kv-provider.yaml
+  # - ./providers/vault/kv-provider.yaml
   - ./providers/vault/vault-cupboard.yaml
   - ./providers/vault/vault-cupboard-writer.yaml
   - ./providers/vault/rbac/serviceaccount.yaml
