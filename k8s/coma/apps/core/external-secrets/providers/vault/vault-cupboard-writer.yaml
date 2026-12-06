@@ -12,8 +12,12 @@ spec:
       server: https://vault.vault.svc.cluster.local:8200
       path: cupboard
       version: v2
-      checkAndSet:
-        required: true
+
+      caProvider:
+        type: ConfigMap
+        namespace: external-secrets
+        name: artichoke-root-ca
+        key: trust-bundle.pem
 
       auth:
         kubernetes:
