@@ -65,7 +65,7 @@ spec:
               FORCE_HTTPS: "true"
             image:
               repository: phanan/koel
-              tag: 9.15.0
+              tag: 10.0.0
               pullPolicy: IfNotPresent
             securityContext:
               fsGroup: 33
