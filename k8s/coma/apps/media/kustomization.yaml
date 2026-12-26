@@ -11,7 +11,7 @@ resources:
   - ./prowlarr/ks.yaml
   - ./flaresolverr/ks.yaml
   - ./jellyfin/ks.yaml
-  - ./jellyseerr/ks.yaml
+  - ./seerr/ks.yaml
   - ./autobrr/ks.yaml
   - ./tdarr/ks.yaml
   - ./unmanic/ks.yaml

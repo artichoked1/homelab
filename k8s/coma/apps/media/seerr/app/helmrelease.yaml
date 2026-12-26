@@ -1,0 +1,30 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: seerr
+  namespace: media
+spec:
+  interval: 5m
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  ref:
+    tag: 3.11.1
+  url: oci://ghcr.io/seerr-team/seerr/seerr-chart
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: seerr
+  namespace: media
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: seerr
+  interval: 5m
+  values:
+    extraEnvFrom:
+      - configMapRef:
+          name: seerr-config
+      - secretRef:
+          name: seerr-postgres-auth
