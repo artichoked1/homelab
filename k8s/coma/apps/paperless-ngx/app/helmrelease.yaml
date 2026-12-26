@@ -22,7 +22,7 @@ spec:
           main:
             image:
               repository: "ghcr.io/paperless-ngx/paperless-ngx"
-              tag: "3.3.4"
+              tag: "3.6.0"
               pullPolicy: IfNotPresent
             env:
               TZ: "Australia/Adelaide"
