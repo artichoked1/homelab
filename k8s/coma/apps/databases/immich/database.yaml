@@ -4,12 +4,15 @@ metadata:
   name: immich-postgres-v4
   namespace: databases
 spec:
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:18-1.1.1
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie
   postgresql:
     shared_preload_libraries:
-      - "vchord.so"
-      # - "vectors.so"
-  instances: 1
+      - vchord
+    extensions:
+      - name: vchord
+        image:
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18
   superuserSecret:
     name: immich-postgres-superuser-auth
   bootstrap:
@@ -18,7 +21,7 @@ spec:
       owner: immich
       secret:
         name: immich-postgres-auth
-      postInitSQL:
+      postInitApplicationSQL:
         - CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
         # - ALTER SYSTEM SET search_path TO "$user", public, vectors;
         # - CREATE EXTENSION IF NOT EXISTS "vectors";
