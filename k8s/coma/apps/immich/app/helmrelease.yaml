@@ -9,7 +9,7 @@ spec:
   interval: 5m
   url: oci://ghcr.io/immich-app/immich-charts/immich
   ref:
-    tag: "0.13.4"
+    tag: "0.14.0"
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
@@ -34,7 +34,7 @@ spec:
         containers:
           main:
             image:
-              tag: v3.4.2
+              tag: v4.0.1
             env:
               REDIS_HOSTNAME: "main.redis-clusters.svc.cluster.local"
 
