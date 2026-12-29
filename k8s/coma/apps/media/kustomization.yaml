@@ -22,3 +22,4 @@ resources:
   - ./navidrome/ks.yaml
   - ./plex/ks.yaml
   - ./audiomuse-ai/ks.yaml
+  - ./explo/ks.yaml
